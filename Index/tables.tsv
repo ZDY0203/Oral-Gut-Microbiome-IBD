@@ -1,0 +1,93 @@
+table	book	sheet	title	file	sha256
+T01	1	Table_T01	Study coverage by assay, epidemiological stage and analysis set	Data/S1/T01.tsv	942bc8b0bc8ea0371cc4c62d8da70f17cad2ae2f1c5fe6849f17273c39a298e1
+T02	1	Table_T02	Distribution of oral and gut records by country, study and diagnosis	Data/S1/T02.tsv	89000bdd41621af8ce3cbeeba53b882887e882db9d6ccecf7bb61353b4ea94d3
+T21	1	Table_T21	Records contributing to each figure by assay and stage	Data/S1/T21.tsv	e6bb5431bef73e0f832853743cdce2a6873e675aca68d8372e0442c774432d19
+T03	2	Table_T03	Alpha diversity before and after rarefaction to 5,000 reads	Data/S2/T03.tsv	dfdf356dd246cac56aa1db65f48da3d8e2bb7a7b182b0b1b8693af385296c206
+T04	2	Table_T04	Within-stage dispersion of oral and gut communities	Data/S2/T04.tsv	126568c962ee09fab6e397fa50ca61b650e244cab8effba3a35a81fefd69312f
+T11a	2	Table_T11a	Within-study differences in alpha diversity between IBD and controls	Data/S2/T11a.tsv	0e27643d01f4a07249049e34434d4b8a1061a58d7a9ed90fccd080407fadfc12
+T11b	2	Table_T11b	Tests for variation in the IBD–control contrast across stages	Data/S2/T11b.tsv	192fccf970ada55a5fa0c5bed86c743f5dde6c9b9e23d3719c787f461fbd7bd5
+T16	2	Table_T16	Alpha diversity under balanced sampling and equal country weighting	Data/S2/T16.tsv	6b8f052c661bec51d8fe1ca4842e266595f460676ec4ce2ad5be9f54e2601dd1
+T17	2	Table_T17	Genus-level diversity by country and diagnosis	Data/S2/T17.tsv	5d9d7d5584e8c67554c41f084db38cb6fc4c9fabafaabf3b12ab247e96c7041a
+T18a	2	Table_T18a	Pairwise comparisons of alpha diversity across diagnostic groups	Data/S2/T18a.tsv	a8a029e41a451df990c4bd0826390cd2ac7f7f4cfefbafaf89a14cd75d7c1df0
+T18b	2	Table_T18b	Pairwise comparisons of alpha diversity within each stage	Data/S2/T18b.tsv	70c730c8aabfa04025799194abeeae2230157f7575c442968fe1735f38f180cb
+T18c	2	Table_T18c	Single-factor PERMANOVA of oral and gut community composition	Data/S2/T18c.tsv	ea19954b2a0d4c7a19299ea1546b2edaa7cc3b7fc5d44e573997f2d14b90521e
+T28	2	Table_T28	Ordination coordinates and within-stage dispersion in IBD	Data/S2/T28.tsv	05c62ebcb5df9efb6f405ac6c4797c389e8b9cce3b0d27c3e6d6ad50093466b6
+T28b	2	Table_T28b	Median alpha diversity in IBD by stage	Data/S2/T28b.tsv	b903808596fbb4ccfa758d837182b10f4931b3211ba98d3af7cbe01cc798ba88
+T28c	2	Table_T28c	Median alpha diversity by country and sampling site	Data/S2/T28c.tsv	5e3f56d867748b9f1312b8cfd0c0a4609366ac9676b74b6c87142fd120d0f52d
+T28d	2	Table_T28d	Pairwise comparisons of principal coordinate scores	Data/S2/T28d.tsv	0c5f869ca182a8f6828796564846a29e3d30af171f6d3216f879918bc3b9c49e
+T28e	2	Table_T28e	Overall tests of alpha diversity across diagnostic groups	Data/S2/T28e.tsv	d2492fdd8dc7426478bd5ff0a502e5ba7add5fde3c0c643d5de4d8ea915846b9
+T28f	2	Table_T28f	Tests of alpha diversity across diagnostic groups within stages	Data/S2/T28f.tsv	542e30042f2feba7c51dbee53e3164af497d55b24d138cfb337cfabd3e0ac991
+T29	2	Table_T29	Study-specific standardized differences in alpha diversity and 95% confidence intervals	Data/S2/T29.tsv	949053461fe5a194363dea140973fe18376e47ad892950fd5257e0bb68106b9f
+T05	3	Table_T05	Agreement of stage contrasts with the linear mixed model	Data/S3/T05.tsv	794b382a1680380f50a96c25c304fe57833339132ccc5640d8d08acea4817b29
+T14a	3	Table_T14a	Genus-level stage contrasts under three definitions of the analysis set	Data/S3/T14a.tsv	f26010f75bd5c04a2e407939ba469dba2eca9c2ac9fc359e213f53a98a80399e
+T14b	3	Table_T14b	Concordance of genus-level estimates with the final analysis	Data/S3/T14b.tsv	0c6baca6517954ace7c641270687414b191c7c6e0c29acf720f5b3cf1f15de25
+T15a	3	Table_T15a	Gut genus contrasts after exclusion of selected studies	Data/S3/T15a.tsv	f7c01decc3a578a19fa7b09f75eec4731fe4d0169fcf18af93212e93bbb3863f
+T15b	3	Table_T15b	Stability of gut genus associations after study exclusion	Data/S3/T15b.tsv	425c9170317df7fd40816b2ffabc39adb81f3a3b8a399e3260ae4f5dfc0967c4
+T19a	3	Table_T19a	Genus-level stage contrasts from four differential abundance methods	Data/S3/T19a.tsv	e4bf9280eea6d1240d0ac0e8e8f50a5c3aba2a8c47bb2a5e2aaeff8278858a4f
+T19b	3	Table_T19b	Agreement in direction and significance across four methods	Data/S3/T19b.tsv	22d1f970f3ef2f8123eba4f88610867b28ae3435fc80338273e07be42edfad1f
+T20a	4	Table_T20a	Numbers of differentially abundant genera for each country pair	Data/S4/T20a.tsv	90a18453a35597f7cd56818a13d5642d4621bdf2dee730eb21c4858c09613ce8
+T20b	4	Table_T20b	Genus-level differences between countries in oral and gut profiles	Data/S4/T20b.tsv	0f11bce4dd69698bd6dc0c108b78a36dbb84a19c18a4c0121cc948df1c975596
+T06	5	Table_T06	Detection and abundance of oral reference species by source population	Data/S5/T06.tsv	18b764e3920548e8e79720d35ebc5c2f0a45b7a7d2506fb3701b1f870c59fb80
+T06b	5	Table_T06b	Oral detection across the reference list and four analysis sets	Data/S5/T06b.tsv	7a0a959456ca6ec86455fd74275c0a22f2ec38fde4a2403440b4906e0b62d682
+T07a	5	Table_T07a	Oral–fecal overlap in participants with CD and controls in Singapore	Data/S5/T07a.tsv	84b28b4a2e97371e4a9089c17446fd7a75f2ff4d97a7bd61eefe842ebf8c0f39
+T07b	5	Table_T07b	Observed and randomly reassigned oral–fecal pairs in Singapore	Data/S5/T07b.tsv	9403190bc1351028f94c9698be7f406df00e4234a2358dfc8f693b0989b1f47a
+T08	5	Table_T08	Differences in fecal oral enrichment scores overall and by stage	Data/S5/T08.tsv	6390c807b8dc6cbe4da754115e64211b06ceff5d3825a1ab3877798f1e11db80
+T08b	5	Table_T08b	Unadjusted median fecal oral enrichment scores by diagnosis and stage	Data/S5/T08b.tsv	6e67d124fce71018acb0dfcb6a1478a04070fcc9a0ba4b9cb04298a4f17d3d55
+T08c	5	Table_T08c	Detectable oral enrichment across reference species thresholds	Data/S5/T08c.tsv	f7bd0615df557174582ad3d00a4f39ec59b8a9b2c7b6b6a51774fa32e47bdcfe
+T08d	5	Table_T08d	Fecal oral enrichment by cohort and IBD subtype	Data/S5/T08d.tsv	deb8cef405b9a02e3d595d2d28d31add94b41a37dec916352cd60c981d43b399
+T08e	5	Table_T08e	Discrimination of IBD and controls across oral prevalence thresholds	Data/S5/T08e.tsv	8823220f52e16b40617e1bff00e375389ef43f8c2412c65a26c6df89527767d5
+T08f	5	Table_T08f	Cohort-specific and pooled differences in oral enrichment between IBD and controls	Data/S5/T08f.tsv	78b79e48cde405649d011d8c3941e30c9b169e46635b07b58c4bcf83fb8f6930
+T08g	5	Table_T08g	Cohort-specific and pooled differences in oral enrichment by IBD subtype	Data/S5/T08g.tsv	1eaf96e606889572d9e218e424fdfb21b7a36fe532f39088c18aa0915e52a608
+T08h	5	Table_T08h	Fecal abundance contrasts for 11 oral reference species by stage and subtype	Data/S5/T08h.tsv	c8cf0af66befda39157b4a593a0c5585dafd8ad678a5b8433a8692b3de891eb9
+T08i	5	Table_T08i	Mean fecal relative abundance of candidate species by stage and diagnosis	Data/S5/T08i.tsv	f422fb3dc7a45457c96746cb542573ac58019711dbe6bf44a6ecf2afcca416b1
+T08j	5	Table_T08j	Cohort-weighted mean fecal abundance of the 11 species in Figure 4F	Data/S5/T08j.tsv	a2a444a31b565964b5707cb72a7ee4602ab8fc638a20129c5b14df77dc41b652
+T08k	5	Table_T08k	Oral detection and fecal coverage of the 305 reference species	Data/S5/T08k.tsv	b38607cef1c8fc82f9cac68bfbb7a1b68d5d1e407675d8b4dc8733396636617a
+T08l	5	Table_T08l	Pooled differences in oral enrichment under three reference lists	Data/S5/T08l.tsv	7f55cb4806fffa9519d48dd3daea1dd2aac7b3196b87ffcb38c0e593f17aba4d
+T08m	5	Table_T08m	Within-cohort differences in oral enrichment under three reference lists	Data/S5/T08m.tsv	ffc0d69d857dd19d026ed22076d788330be8784e767d2fa5a255c1cc9a3b399e
+T09	5	Table_T09	Epidemiological stage as a moderator of the IBD–control difference in oral enrichment	Data/S5/T09.tsv	276d14ba3b123d53d3fd515f6ab39b56368276ea5f8fbdb0d996a771e2d0df4a
+T09b	5	Table_T09b	Tests of stage moderation after omission of each cohort	Data/S5/T09b.tsv	7d6dc448f4e42d29df20eb3d35facf961b3d226e1131cc3194deaf7b8732571e
+T23	5	Table_T23	First-visit and participant-median estimates in longitudinal studies	Data/S5/T23.tsv	5a866d9acc477f022ae250f2685b2f3dca900d1935ec2613e5864dd366ac2186
+T24	5	Table_T24	Fecal microbial features in reference populations	Data/S5/T24.tsv	8cf2f2edb7e96712fe5643a444deb6283e082f3e7679a8004f3c68056030b57c
+T25	5	Table_T25	Reference species detected before and after inclusion of the Italian cohort	Data/S5/T25.tsv	737135f708b80223862d55144866b9255daa5cb7c5193e9c951e38446d23e459
+T25b	5	Table_T25b	Species newly meeting each oral detection criterion	Data/S5/T25b.tsv	50bb8849a462fd8807ccd24394b44d59113188fa17a6765887ee163fbff491ac
+T26	5	Table_T26	Within-person and reassigned oral–fecal comparisons in Italy	Data/S5/T26.tsv	baf738de4e47338ed873886357095b6b3cc8be9ee631611e3338b9e7fa1db0c6
+T27	5	Table_T27	Oral species detection under alternative maternal age criteria	Data/S5/T27.tsv	1bc442dbd6a47d1b1c2f9478864f3133b3f436c8741f1a515b9380a489eec545
+T33	5	Table_T33	Overlap of oral reference species across Figures 4–7	Data/S5/T33.tsv	1712b6b72e2ac6f6184db905e70639c77f6a66348021c0755e3288cddbb90d54
+T10	6	Table_T10	Tests for variation in fecal species associations across stages	Data/S6/T10.tsv	1c41b1f2d07457fd68b1820dc526552d8c2ba128c58a30c51ae95a97d78eadeb
+T22	6	Table_T22	Fecal species associations with IBD overall and by stage	Data/S6/T22.tsv	1e39eac1a8c68c751bb04378486c9a63098d0d0b76ff30e7e5a7a802a2f8578e
+T30	6	Table_T30	Stage-specific effects for oral species with estimable moderator tests	Data/S6/T30.tsv	5c5afef57a3d361c48dc4507f0856505163d9438dc0430da66d9ace4fa7f57bf
+T12	7	Table_T12	Total pathway abundance and contributions of eight oral-associated species	Data/S7/T12.tsv	9bffa5621662c40a64048e330b6bdbb6201feecaf493790296b7bfe722aff017
+T31a	7	Table_T31a	Sensitivity of pathway contributions to exclusion of individual studies	Data/S7/T31a.tsv	f195a9f7ca1d7bc6f2d03914da612ab95c179d453c2472cecfe01a7216de9cb8
+T31b	7	Table_T31b	Contributions of 485 shared species–pathway pairs	Data/S7/T31b.tsv	6d90d31220e799e6b5b3c89fdd6314d06e882e7f0c857351a74db16e8805a092
+T31c	7	Table_T31c	Monte Carlo precision of pathway abundance and share tests	Data/S7/T31c.tsv	506da0f42aba0c4dd57a7268e90f40112d3f083092c9826d10806d897bb530eb
+T31d	7	Table_T31d	Numbers of eligible and significant pathways by species set and metric	Data/S7/T31d.tsv	0e8d4e2995c70f3e43010d76f91f9f97d92230ff4436f62fedc916f1cc05f631
+T31e	7	Table_T31e	Selection of pathways for Figures 6C and 6D	Data/S7/T31e.tsv	53a0e87507210e458e77abd220e1ad5c1da0bd7002af88d07143bf043cacc684
+T31f	7	Table_T31f	Pathway contributions by cohort, stage and diagnosis	Data/S7/T31f.tsv	3a354c05aa189938b07d54929f1899690d35e9357bb224160fe6d46083737143
+T31g	7	Table_T31g	Community pathway profiles by functional category and IBD subtype	Data/S7/T31g.tsv	909ba09f036085ed44045d9d632bff952d7b052972f4d527ede8bda02a8011c7
+T31h	7	Table_T31h	Community pathway profiles by functional category in IBD and controls	Data/S7/T31h.tsv	debfb83ba3f4827a39170ac30ee73105e0cf612c19764c79d9d5a0745991c836
+T31i	7	Table_T31i	Differences in community pathway abundance shown in Figure 6B	Data/S7/T31i.tsv	2d8374bcc707e380a26a72e4ea1fb1d30a07be96c0b20efe9e54d3f14d0f0044
+T31j	7	Table_T31j	Community pathway contrasts in participants with species-stratified profiles	Data/S7/T31j.tsv	c10ced0ad6b344b9ecdcef323bcdf4b42e28769d8cfdf28c7e3790a37b2a1128
+T31k	7	Table_T31k	Species-specific contributions to the pathways in Figure S17	Data/S7/T31k.tsv	887187d7dda778b2bd59f181cf9e5fb2c2bbfb5da12eca1c4885ed2bdb3070ad
+T31l	7	Table_T31l	Availability of shared pathway annotations for the 11 species in Figure 4F	Data/S7/T31l.tsv	0848763872118359e77385538545a263a0f4dccb93678a97ad38226d3197f053
+T31m	7	Table_T31m	Contributions of Fusobacterium nucleatum to 35 shared pathways	Data/S7/T31m.tsv	87261229ec2a71793287c3154f77e177b24e7d10f9b38aaaa2074aa337c4a6a4
+T31n	7	Table_T31n	Pathway contributions across species sets and sensitivity analyses	Data/S7/T31n.tsv	789d4ea4ca0c2ac5bb4d77872833aee9364102abbb6a38460cf5c68c5af4471b
+T31o	7	Table_T31o	Eligibility of each pathway for tests of abundance and share	Data/S7/T31o.tsv	9e16bdd148aa2ff4de9e9b34d455451c5feaa51c6326c058e4b9b192d63baf5a
+T31p	7	Table_T31p	Species–pathway pairs included in each analysis set	Data/S7/T31p.tsv	cfa7ad5b86677f78493efd049d287b7669cc74c18f92ec815c95d7f91b1d276f
+T31q	7	Table_T31q	Concordance of fecal species detection and pathway attribution	Data/S7/T31q.tsv	4eda67b0a05fecafb1709d4d9f4a5b3da3ee3b6795377e9e1ba0ab49c33b12f8
+T31r	7	Table_T31r	Sensitivity analyses under the earlier definitions of the species set	Data/S7/T31r.tsv	6885782f688db49fcdaa21b47312b51f549ad885d6c0d3359f4c10b06968758e
+T13a	8	Table_T13a	External discrimination by cohort and model	Data/S8/T13a.tsv	359155fb72a662918d0e70c45c581989430981f6c9fdcd118d21ce6774b15e45
+T13b	8	Table_T13b	Paired differences in external AUROC by stage	Data/S8/T13b.tsv	7696d407dee29ac143a366b55dc0ca4b0b66c19dbf459140675d2d386e3fcbbc
+T32a	8	Table_T32a	Discrimination in each held-out development cohort	Data/S8/T32a.tsv	8cc059eb3be2a8ae3127b8481e52e049e007fea380e4f6b1f28d484a9c947a2e
+T32b	8	Table_T32b	Mean performance across held-out development cohorts	Data/S8/T32b.tsv	bcea6b9ae1af598d4ea096d88f8fe5902887cd5f537efa8097b6957116b945fe
+T32c	8	Table_T32c	Oral model coefficients and apparent discrimination in the development set	Data/S8/T32c.tsv	fa4470270c61868d96b83a48b1925f71e1f4b1f88ad84be68880aa8ef123c7b3
+T32d	8	Table_T32d	External AUROC and 95% confidence intervals by stage	Data/S8/T32d.tsv	24da0d1c119dec3641d8f16d901da3d1bb06984d7dd07b45e0944aa78d3241c5
+T32e	8	Table_T32e	Difference in mean AUROC between the joint and gut-only models	Data/S8/T32e.tsv	f78b7ec51d165dfa52cd1617920c56aca37e0219f44101e78ce846e81ec59860
+T32f	8	Table_T32f	Predictor counts in each random forest training fold	Data/S8/T32f.tsv	ee579435b23866dac93dedb5a983890dd31117655dd392f2155975adbd0fecd7
+T34a	9	Table_T34a	Genus-level stage contrasts in restricted analysis sets	Data/S9/T34a.tsv	b9e98edf8c75a099d91fe043c1ab8d2894ea5c20ef7dfac9caeb1d7886cd4eb8
+T34b	9	Table_T34b	Stability of genus associations under sample restrictions	Data/S9/T34b.tsv	f826f2512344c39cb54a7c2d8b9094ff906f55d40dabb6b96ed308f68596f18e
+T34c	9	Table_T34c	Study and diagnostic composition of the restricted analysis sets	Data/S9/T34c.tsv	ce9278372cfd52a6781d46689b09b9a4431b7f16147678cae2fc6838eca9f168
+T34d	9	Table_T34d	16S profiles by amplicon region, stage and diagnosis	Data/S9/T34d.tsv	bd7ff5f75b7a7a8abe5001c82a792c6ccea74d449057fa0ec0ea7fa8c2b95610
+T34e	9	Table_T34e	Prevalence and relative abundance of genera by stage	Data/S9/T34e.tsv	a234d1e69387fa97224e78f16d9c91ed16516a768ba998279adb5417cbb2de6f
+T35a	9	Table_T35a	Country pairs within and across epidemiological stages	Data/S9/T35a.tsv	514236bd23424dd3458e288f3f2652ca5c2068ac6291b52757a77956d915e3b7
+T35b	9	Table_T35b	Distribution of counts of differentially abundant genera across country pairs	Data/S9/T35b.tsv	d1dbf26e8449e57deb9a3e58e5480f8e3520721fc25e71f493803d19da975778
+T35c	9	Table_T35c	Relative abundance of Veillonella in China and the United States	Data/S9/T35c.tsv	89bade71134a9a7a90e1e2e33f7ebc1a8399079762f5102ab9d9d64740b1e068

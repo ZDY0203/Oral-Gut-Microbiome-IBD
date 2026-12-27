@@ -1,0 +1,5 @@
+# The manifest checks file bytes, including newlines.
+* -text
+*.R diff
+*.py diff
+*.md diff

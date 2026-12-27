@@ -1,0 +1,615 @@
+{
+  "1": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T01",
+      "Study coverage by assay, epidemiological stage and analysis set",
+      "Records count assays. Specimens combine confirmed cross-assay matches. Participant IDs are unique within study. Unlinked specimens do not contribute to the participant count. Totals overlap."
+    ],
+    [
+      "T02",
+      "Distribution of oral and gut records by country, study and diagnosis",
+      "Each record represents one assay. IBD without a subtype is listed separately from CD and UC. Controls include reference groups."
+    ],
+    [
+      "T21",
+      "Records contributing to each figure by assay and stage",
+      "Records can contribute to multiple figures. Analysis set denotes study role, not display location. Figure S10 retains the original country analysis sets."
+    ],
+    [
+      "Data S1",
+      "Study coverage and analysis populations",
+      "IBD includes Crohn’s disease (CD), ulcerative colitis (UC) and IBD of unspecified subtype. Controls include reference populations. Participant counts refer to linked study-specific identifiers."
+    ],
+    [
+      "Notation",
+      "Related to Figure 1",
+      "Stage denotes the country’s IBD epidemiological stage, not clinical severity. Oral and gut denote sampling sites."
+    ]
+  ],
+  "2": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T03",
+      "Alpha diversity before and after rarefaction to 5,000 reads",
+      "Full sequencing depth and one draw of 5,000 genus-assigned reads refer to the same profiles. Quartiles describe the distribution across profiles."
+    ],
+    [
+      "T04",
+      "Within-stage dispersion of oral and gut communities",
+      "Distances are measured from the stage-specific spatial median in the first three ordination coordinates."
+    ],
+    [
+      "T11a",
+      "Within-study differences in alpha diversity between IBD and controls",
+      "Hedges’ g is the standardized difference between IBD and controls, in that order. See T29 for 95% confidence intervals."
+    ],
+    [
+      "T11b",
+      "Tests for variation in the IBD–control contrast across stages",
+      "The six tests cover two sites and three metrics. Counts by stage refer to studies. KH, Knapp–Hartung."
+    ],
+    [
+      "T16",
+      "Alpha diversity under balanced sampling and equal country weighting",
+      "The limits describe the distribution of stage means over 1,000 draws. The equal-country mean assigns each country the same weight."
+    ],
+    [
+      "T17",
+      "Genus-level diversity by country and diagnosis",
+      "Counts refer to profiles. Richness is the number of genera observed at 5,000 reads. T28c combines diagnostic groups."
+    ],
+    [
+      "T18a",
+      "Pairwise comparisons of alpha diversity across diagnostic groups",
+      "All stages are pooled. Wilcoxon rank-sum tests compare each pair of diagnostic groups, with Benjamini–Hochberg adjustment within site and metric."
+    ],
+    [
+      "T18b",
+      "Pairwise comparisons of alpha diversity within each stage",
+      "Wilcoxon rank-sum tests use Benjamini–Hochberg adjustment within each combination of site, metric and stage."
+    ],
+    [
+      "T18c",
+      "Single-factor PERMANOVA of oral and gut community composition",
+      "Each model includes one factor. R2 is a fraction; factors can explain overlapping variation. Oral sampling site does not apply to gut profiles."
+    ],
+    [
+      "T28",
+      "Ordination coordinates and within-stage dispersion in IBD",
+      "The ordination is fixed. Stage-specific spatial medians were re-estimated among participants with IBD."
+    ],
+    [
+      "T28b",
+      "Median alpha diversity in IBD by stage",
+      "CD and UC profiles are pooled. Richness counts observed genera at 5,000 genus-assigned reads."
+    ],
+    [
+      "T28c",
+      "Median alpha diversity by country and sampling site",
+      "Medians pool diagnostic groups within each country and sampling site."
+    ],
+    [
+      "T28d",
+      "Pairwise comparisons of principal coordinate scores",
+      "Each rank-sum test compares scores on one axis. The two medians follow the order of the groups."
+    ],
+    [
+      "T28e",
+      "Overall tests of alpha diversity across diagnostic groups",
+      "Kruskal–Wallis tests compare controls, UC and CD within each sampling site and metric."
+    ],
+    [
+      "T28f",
+      "Tests of alpha diversity across diagnostic groups within stages",
+      "Kruskal–Wallis tests compare controls, UC and CD separately within each stage."
+    ],
+    [
+      "T29",
+      "Study-specific standardized differences in alpha diversity and 95% confidence intervals",
+      "Negative Hedges’ g indicates lower diversity in IBD. Confidence intervals apply to individual study estimates."
+    ],
+    [
+      "Data S2",
+      "Diversity, ordination, and project-level comparisons",
+      "PCoA, principal coordinates analysis. PERMANOVA, permutational multivariate analysis of variance. Genus richness is the number of observed genera. Effects in T11a and T29 are IBD minus control."
+    ],
+    [
+      "Notation",
+      "Related to Figure 2; Figures S1–S7",
+      "NA indicates an unavailable or inapplicable value. SE denotes standard error. The p column reports unadjusted P values and p.adj denotes adjusted P values. A percentage is identified by pct or %."
+    ]
+  ],
+  "3": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T05",
+      "Agreement of stage contrasts with the linear mixed model",
+      "Direction is relative to the linear mixed model (LMM). Directional agreement alone does not require statistical significance."
+    ],
+    [
+      "T14a",
+      "Genus-level stage contrasts under three definitions of the analysis set",
+      "Each analysis set has its own tested genera and multiple-testing correction. Contrasts subtract the second stage from the first."
+    ],
+    [
+      "T14b",
+      "Concordance of genus-level estimates with the final analysis",
+      "Estimates are compared for genera tested in both sets. The underlying samples overlap."
+    ],
+    [
+      "T15a",
+      "Gut genus contrasts after exclusion of selected studies",
+      "The set of genera and the scaling of centered log-ratio values are held fixed."
+    ],
+    [
+      "T15b",
+      "Stability of gut genus associations after study exclusion",
+      "Retained genera have matching effect directions and adjusted P < 0.05 in both fits."
+    ],
+    [
+      "T19a",
+      "Genus-level stage contrasts from four differential abundance methods",
+      "The effect compares the first stage with the second. The four methods use different coefficient scales."
+    ],
+    [
+      "T19b",
+      "Agreement in direction and significance across four methods",
+      "Consensus requires adjusted P < 0.05 and the same direction in all four methods."
+    ],
+    [
+      "Data S3",
+      "Genus-level stage contrasts and sensitivity analyses",
+      "LMM, linear mixed model. Effect directions follow the order of the stages in each comparison. Concordance is relative to the LMM. Analyses of the oral and gut microbiomes are separate."
+    ],
+    [
+      "Notation",
+      "Related to Figure 3; Figures S8 and S9",
+      "NA indicates an unavailable or inapplicable value. SE denotes standard error. The p column reports unadjusted P values and p.adj denotes adjusted P values. A percentage is identified by pct or %."
+    ]
+  ],
+  "4": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T20a",
+      "Numbers of differentially abundant genera for each country pair",
+      "Significance is assessed across genera separately for each site and country pair."
+    ],
+    [
+      "T20b",
+      "Genus-level differences between countries in oral and gut profiles",
+      "The effect is the first country minus the second. Country codes match those in T20a. Tests are adjusted across genera within each site and pair."
+    ],
+    [
+      "Data S4",
+      "Pairwise country comparisons of genera",
+      "Each contrast compares two countries at one sampling site. T20a summarizes numbers of genera, not numbers of profiles. T20b reports the corresponding estimates."
+    ],
+    [
+      "Notation",
+      "Related to Figure 3; Figure S10",
+      "NA indicates an unavailable or inapplicable value. SE denotes standard error. The p column reports unadjusted P values and p.adj denotes adjusted P values. A percentage is identified by pct or %."
+    ]
+  ],
+  "5": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T06",
+      "Detection and abundance of oral reference species by source population",
+      "Relative abundance is expressed as a percentage of the full profile. Prevalence is a fraction of profiles. Species are matched by reported name."
+    ],
+    [
+      "T06b",
+      "Oral detection across the reference list and four analysis sets",
+      "Detection requires at least one oral profile meeting the criterion. See T33 for membership of each species set."
+    ],
+    [
+      "T07a",
+      "Oral–fecal overlap in participants with CD and controls in Singapore",
+      "CD minus control. P values were adjusted across the three measures of oral–fecal overlap."
+    ],
+    [
+      "T07b",
+      "Observed and randomly reassigned oral–fecal pairs in Singapore",
+      "Means are percentages of fecal abundance attributable to shared species. The null distribution uses 9,999 within-group reassignments."
+    ],
+    [
+      "T08",
+      "Differences in fecal oral enrichment scores overall and by stage",
+      "The effect is case minus control on the log10(OES in percent + 0.0001) scale. The primary and extended populations overlap. I2 is a percentage."
+    ],
+    [
+      "T08b",
+      "Unadjusted median fecal oral enrichment scores by diagnosis and stage",
+      "Medians are unadjusted. OES is expressed as a percentage of fecal relative abundance."
+    ],
+    [
+      "T08c",
+      "Detectable oral enrichment across reference species thresholds",
+      "The threshold is oral prevalence in percent. Positive profiles have a fecal OES above zero."
+    ],
+    [
+      "T08d",
+      "Fecal oral enrichment by cohort and IBD subtype",
+      "AUROC describes discrimination. P values and symbols refer to the case–control rank test of OES."
+    ],
+    [
+      "T08e",
+      "Discrimination of IBD and controls across oral prevalence thresholds",
+      "P values refer to study-blocked rank tests adjusted across thresholds. The same 1,147 profiles contribute to each threshold."
+    ],
+    [
+      "T08f",
+      "Cohort-specific and pooled differences in oral enrichment between IBD and controls",
+      "All rows compare IBD with controls on the log10(OES in percent + 0.0001) scale. The last row pools the nine cohorts. HC3 denotes robust standard errors."
+    ],
+    [
+      "T08g",
+      "Cohort-specific and pooled differences in oral enrichment by IBD subtype",
+      "CD and UC comparisons can share controls. Pooled rows combine the corresponding cohort estimates. Effects are on the log10 OES scale."
+    ],
+    [
+      "T08h",
+      "Fecal abundance contrasts for 11 oral reference species by stage and subtype",
+      "Effects are standardized differences. P values were adjusted across 11 species per contrast. Stage 1 UC was not estimable. Singular fits are flagged."
+    ],
+    [
+      "T08i",
+      "Mean fecal relative abundance of candidate species by stage and diagnosis",
+      "The heatmap shows the log10 transformation of cohort-averaged relative abundance in percent."
+    ],
+    [
+      "T08j",
+      "Cohort-weighted mean fecal abundance of the 11 species in Figure 4F",
+      "Diagnostic groups are averaged within cohort, then cohorts are weighted equally. T08k instead weights individual profiles equally."
+    ],
+    [
+      "T08k",
+      "Oral detection and fecal coverage of the 305 reference species",
+      "Oral counts refer to 447 profiles. Study columns indicate name coverage (1, present; 0, absent). Fecal means include zeros across 1,147 profiles."
+    ],
+    [
+      "T08l",
+      "Pooled differences in oral enrichment under three reference lists",
+      "Models use 1,132 adults; detection counts use 1,147 profiles. Adjustments cover three primary comparisons and two post hoc checks separately."
+    ],
+    [
+      "T08m",
+      "Within-cohort differences in oral enrichment under three reference lists",
+      "Each cohort uses the same participants and covariates for all three reference lists. Differences compare IBD with controls on the log10 OES scale."
+    ],
+    [
+      "T09",
+      "Epidemiological stage as a moderator of the IBD–control difference in oral enrichment",
+      "Counts by stage refer to studies. Reassignments preserve the number of countries in each stage. HC3 denotes the robust variance estimate."
+    ],
+    [
+      "T09b",
+      "Tests of stage moderation after omission of each cohort",
+      "Each test excludes the indicated cohort. Stage counts describe the remaining studies."
+    ],
+    [
+      "T23",
+      "First-visit and participant-median estimates in longitudinal studies",
+      "First-visit and within-participant median analyses use overlapping participants. The two summaries are reported separately for each feature."
+    ],
+    [
+      "T24",
+      "Fecal microbial features in reference populations",
+      "Reference populations are described separately from case–control comparisons. Abundances are percentages."
+    ],
+    [
+      "T25",
+      "Reference species detected before and after inclusion of the Italian cohort",
+      "Counts refer to species. The combined population includes the Italian profiles; counts across sources are not additive."
+    ],
+    [
+      "T25b",
+      "Species newly meeting each oral detection criterion",
+      "Each flag indicates a newly met criterion after adding Italy. A species detected previously can newly exceed 0.1%."
+    ],
+    [
+      "T26",
+      "Within-person and reassigned oral–fecal comparisons in Italy",
+      "Pairing definitions overlap. P values were adjusted across three measures within each definition."
+    ],
+    [
+      "T27",
+      "Oral species detection under alternative maternal age criteria",
+      "Detection counts refer to species. Thresholds are percentages. Newly detected species are relative to the prior reference profiles."
+    ],
+    [
+      "T33",
+      "Overlap of oral reference species across Figures 4–7",
+      "The four columns indicate distinct selections for the abundance heatmap, species meta-analysis, pathway analysis and oral classifier. Oral counts use 447 profiles."
+    ],
+    [
+      "Data S5",
+      "Oral reference species, paired profiles, and fecal oral enrichment",
+      "OES, oral enrichment score. RA, relative abundance. AUROC, area under the receiver operating characteristic curve. OES percentages, log-transformed effects and standardized coefficients use different scales."
+    ],
+    [
+      "Notation",
+      "Related to Figures 4–7; Figures S11–S15",
+      "NA indicates an unavailable or inapplicable value. SE denotes standard error. The p column reports unadjusted P values and p.adj denotes adjusted P values. A percentage is identified by pct or %."
+    ]
+  ],
+  "6": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T10",
+      "Tests for variation in fecal species associations across stages",
+      "Study counts are given by stage. Test status distinguishes sparse coverage from estimable contrasts. KH, Knapp–Hartung."
+    ],
+    [
+      "T22",
+      "Fecal species associations with IBD overall and by stage",
+      "The primary overall analysis tests 233 species. Means are percentages; model effects use transformed proportions. I2 is a percentage. HC3 denotes robust estimates."
+    ],
+    [
+      "T30",
+      "Stage-specific effects for oral species with estimable moderator tests",
+      "Four reference species have overall and stage-specific estimates. The moderator P values are species-level results repeated across rows."
+    ],
+    [
+      "Data S6",
+      "Fecal species associations and tests of stage dependence",
+      "HC3 denotes the heteroscedasticity-consistent variance estimator. I2 measures heterogeneity in percent. The main analysis tests all 233 eligible species together, including 17 oral reference species."
+    ],
+    [
+      "Notation",
+      "Related to Figure 5; Figure S15",
+      "NA indicates an unavailable or inapplicable value. SE denotes standard error. The p column reports unadjusted P values and p.adj denotes adjusted P values. A percentage is identified by pct or %."
+    ]
+  ],
+  "7": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T12",
+      "Total pathway abundance and contributions of eight oral-associated species",
+      "Group means are fractions. Differences (IBD minus control) and interval limits are percentage points. The denominator for the share excludes undefined values."
+    ],
+    [
+      "T31a",
+      "Sensitivity of pathway contributions to exclusion of individual studies",
+      "The 29 pathways are evaluated with all studies and after each omission. Ineligible tests retain their exclusion reason in the eligibility column. Effects are percentage points."
+    ],
+    [
+      "T31b",
+      "Contributions of 485 shared species–pathway pairs",
+      "Means and differences are percentage points. Adjusted P values describe the combined eight-species contribution, not individual species."
+    ],
+    [
+      "T31c",
+      "Monte Carlo precision of pathway abundance and share tests",
+      "The same tests are evaluated using 10,000 and 100,000 draws. Group means are fractions; differences are percentage points."
+    ],
+    [
+      "T31d",
+      "Numbers of eligible and significant pathways by species set and metric",
+      "The primary set includes eight species with shared annotations. The seven orally detected species differ from the earlier seven-species set."
+    ],
+    [
+      "T31e",
+      "Selection of pathways for Figures 6C and 6D",
+      "Pooled contribution ranks pathways eligible for both tests. The selection column identifies the 14 pathways shown. Differences are percentage points."
+    ],
+    [
+      "T31f",
+      "Pathway contributions by cohort, stage and diagnosis",
+      "One cohort represents each stage. Counts exclude undefined shares. Means are percentages."
+    ],
+    [
+      "T31g",
+      "Community pathway profiles by functional category and IBD subtype",
+      "Mean abundance is the fraction of total community pathway abundance assigned to each category."
+    ],
+    [
+      "T31h",
+      "Community pathway profiles by functional category in IBD and controls",
+      "Mean abundance is the fraction of total community pathway abundance assigned to each category."
+    ],
+    [
+      "T31i",
+      "Differences in community pathway abundance shown in Figure 6B",
+      "Group means and case-minus-control differences are fractions. Multiplication by 100 yields percentage points."
+    ],
+    [
+      "T31j",
+      "Community pathway contrasts in participants with species-stratified profiles",
+      "The 397 pathways were assessed in 282 adults. Group means are fractions. Differences and confidence limits are percentage points."
+    ],
+    [
+      "T31k",
+      "Species-specific contributions to the pathways in Figure S17",
+      "Unavailable annotations are distinct from zero abundance. Pooled mean contribution is a percentage. Counts refer to adults."
+    ],
+    [
+      "T31l",
+      "Availability of shared pathway annotations for the 11 species in Figure 4F",
+      "The current set requires the same species and pathway annotation in all three cohorts. Annotation counts differ from counts of positive profiles."
+    ],
+    [
+      "T31m",
+      "Contributions of Fusobacterium nucleatum to 35 shared pathways",
+      "For F. nucleatum, none of 35 abundance tests met the 5% prevalence threshold. One share test was eligible. The eight-species results refer to separate tests."
+    ],
+    [
+      "T31n",
+      "Pathway contributions across species sets and sensitivity analyses",
+      "Each metric and analysis set has its own test family. Means are fractions and effects are percentage points. Group counts include eligible observations."
+    ],
+    [
+      "T31o",
+      "Eligibility of each pathway for tests of abundance and share",
+      "The denominator counts finite values in studies with cases and controls. The eligibility column gives the reason for each excluded test."
+    ],
+    [
+      "T31p",
+      "Species–pathway pairs included in each analysis set",
+      "Each species set is defined by its eligible species–pathway pairs. Shared annotations and nonzero observations are distinct criteria."
+    ],
+    [
+      "T31q",
+      "Concordance of fecal species detection and pathway attribution",
+      "The same fecal profiles are assessed for species detection and pathway attribution. The adjusted P value comes from the separate species analysis in Figure 5."
+    ],
+    [
+      "T31r",
+      "Sensitivity analyses under the earlier definitions of the species set",
+      "Earlier definitions are retained for sensitivity analyses only. Group means are fractions and effects are percentage points."
+    ],
+    [
+      "Data S7",
+      "Community pathways and species-attributed contributions",
+      "pp, percentage points. Contribution is the abundance assigned to the selected species; share is their fraction of total pathway abundance. An undefined share is not a zero. T31l documents species eligibility."
+    ],
+    [
+      "Notation",
+      "Related to Figure 6; Figures S16–S18",
+      "NA indicates an unavailable or inapplicable value. SE denotes standard error. The p column reports unadjusted P values and p.adj denotes adjusted P values. A percentage is identified by pct or %."
+    ]
+  ],
+  "8": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T13a",
+      "External discrimination by cohort and model",
+      "The four models use identical evaluation profiles within each cohort. Sample counts repeat across models."
+    ],
+    [
+      "T13b",
+      "Paired differences in external AUROC by stage",
+      "AUROC differences subtract the second model from the first. Confidence intervals apply to individual contrasts."
+    ],
+    [
+      "T32a",
+      "Discrimination in each held-out development cohort",
+      "Each development cohort is held out once. Counts repeat across the four models."
+    ],
+    [
+      "T32b",
+      "Mean performance across held-out development cohorts",
+      "Each of the five held-out cohorts receives equal weight. The confidence limits refer to AUROC."
+    ],
+    [
+      "T32c",
+      "Oral model coefficients and apparent discrimination in the development set",
+      "Individual species and the fitted model are evaluated in the development set. The standardized coefficient uses the training standard deviation."
+    ],
+    [
+      "T32d",
+      "External AUROC and 95% confidence intervals by stage",
+      "All models use the same 81, 37 and 157 external profiles in stages 1, 2 and 3, respectively."
+    ],
+    [
+      "T32e",
+      "Difference in mean AUROC between the joint and gut-only models",
+      "The difference is the joint model minus the gut-only model, averaged across held-out cohorts."
+    ],
+    [
+      "T32f",
+      "Predictor counts in each random forest training fold",
+      "Each row describes one training fold. The parameter mtry is the number of candidate predictors at each split."
+    ],
+    [
+      "Data S8",
+      "Model development, held-out cohorts, and external evaluation",
+      "EN, elastic net. RF, random forest. Joint RF combines gut and oral-associated features. OES, oral enrichment score. AUROC and AUPRC refer to receiver operating characteristic and precision–recall curves, respectively."
+    ],
+    [
+      "Notation",
+      "Related to Figure 7; Figures S19 and S20",
+      "The development set contains 745 profiles. The four models are compared on the same 275 external profiles. Confidence limits are pointwise. NA indicates an unavailable or inapplicable value."
+    ]
+  ],
+  "9": [
+    [
+      "Table",
+      "Title",
+      "Notes"
+    ],
+    [
+      "T34a",
+      "Genus-level stage contrasts in restricted analysis sets",
+      "Effects are first minus second stage in standardized CLR units. Adjustment is within site, stage pair and refit. Suppressed tests are unavailable."
+    ],
+    [
+      "T34b",
+      "Stability of genus associations under sample restrictions",
+      "Profile counts span all three stages. Retained genera show the same direction and adjusted P < 0.05 in the full and restricted analyses."
+    ],
+    [
+      "T34c",
+      "Study and diagnostic composition of the restricted analysis sets",
+      "Restrictions overlap. The Chinese and Israeli exclusions remove the named studies. Stage is a country-level classification."
+    ],
+    [
+      "T34d",
+      "16S profiles by amplicon region, stage and diagnosis",
+      "Counts describe profiles, grouped separately by sampling site, stage and amplicon region."
+    ],
+    [
+      "T34e",
+      "Prevalence and relative abundance of genera by stage",
+      "Prevalence is a fraction. The mean, median and quartiles are percentages of genus-assigned counts, including zeros."
+    ],
+    [
+      "T35a",
+      "Country pairs within and across epidemiological stages",
+      "Counts use the country contrasts in T20a and T20b and stage assignments in T21. Each country pair is counted once per site."
+    ],
+    [
+      "T35b",
+      "Distribution of counts of differentially abundant genera across country pairs",
+      "The grouping levels overlap. The summaries describe counts per country pair without treating pairs as independent observations."
+    ],
+    [
+      "T35c",
+      "Relative abundance of Veillonella in China and the United States",
+      "The China-minus-United States estimate is repeated for both country rows within site. Relative abundance is reported as a fraction and a percentage."
+    ],
+    [
+      "Data S9",
+      "Genus-level sensitivity analyses and within- and between-stage country comparisons",
+      "CLR, centered log ratio. LMM, linear mixed model. Counts refer to 16S profiles. Stage 3 contrasts for oral IBD-only and gut V3–V4 subsets are descriptive. Country pairs can share a country."
+    ],
+    [
+      "Notation",
+      "Related to Figure 3; Figures S9 and S10",
+      "NA indicates an unavailable or inapplicable value. SE denotes standard error. The p column reports unadjusted P values and p.adj denotes adjusted P values. A percentage is identified by pct or %."
+    ]
+  ]
+}
