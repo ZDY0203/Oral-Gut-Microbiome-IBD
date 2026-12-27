@@ -1,0 +1,103 @@
+options(stringsAsFactors=FALSE)
+suppressPackageStartupMessages(library(data.table))
+setDTthreads(3)
+a=normalizePath('../../..',winslash='/')
+freeze=file.path(a,'manuscript_local_freeze_2026-12-05')
+orig=file.path(a,'oral_gut_IBD_function_v1_2026-10-15/source_data')
+bridge=file.path(a,'cohort_expansion_UC_audit_v1_2026-10-15')
+nld=file.path(a,'figure6_integrated_NLD_v1_2026-10-16')
+tables='../Results_v10_9/Tables/TSV'
+readtab=function(t,sec=5)fread(file.path(tables,paste0("Data_S",sec),paste0(t,".tsv")))
+out=function(dt,k)fwrite(dt,file.path('results',paste0(k,'.tsv')),sep='\t',na='NA')
+species=readtab('T33')
+old7=species[F7==TRUE,species]
+s11=species[F5==TRUE,species]
+FN='s__Fusobacterium_nucleatum'
+stopifnot(length(s11)==11,length(old7)==7,FN%chin%s11)
+studies=c('HeQ_2017','NielsenHB_2014','HMP_2019_ibdmdb')
+files=file.path(orig,paste0(studies,'_IBD_HC_measured_input.rds'))
+objs=setNames(lapply(files,readRDS),studies)
+oral=species$species
+lines=readLines(file.path(bridge,"03_measured_oral_function_bridge.R"),warn=FALSE)
+src=lines[grep("^idmap<-",lines):(grep("^commonoral<-",lines)-1)]
+writeLines(src,"code/01a_archived_identity_map.txt")
+eval(parse(text=src))
+roster=fread(file.path(freeze,'source_data/figure7_function_members.tsv'))[candidate_stratified==TRUE&project%chin%c("PRJEB15371","PRJEB1220","PRJNA398089")]
+stopifnot(nrow(roster)==282,!anyDuplicated(roster$person_key),sum(roster$disease=='HC')==100,sum(roster$disease=='IBD')==182)
+roster[,cluster_id:=person_key]
+common=Reduce(intersect,lapply(idmap,function(z)z[species%chin%s11,pair]))
+pm=idmap[[1]][match(common,pair),.(pair,pathway,species)]
+prev=fread(file.path(nld,'source_data/expanded_candidate_shared_pairmap.tsv'))
+stopifnot(setequal(old7,unique(prev$species)),all(prev$pair%chin%Reduce(intersect,lapply(idmap,function(o)o$pair))))
+ptot=unique(rbindlist(list(pm,prev[,.(pair,pathway,species)])))
+audit=list();mm=list();pos=list();pds=list();ds=list()
+for(st in studies){
+ o=objs[[st]]
+ z=o$pathway_species_stratified_reported
+ total=o$pathway_total_reported
+ src=idmap[[st]]
+ sm=as.data.table(o$metadata)
+ stopifnot(identical(colnames(z),sm$person_key),identical(colnames(total),sm$person_key),!anyDuplicated(sm$person_key),identical(rownames(z),src$original_label))
+ md=roster[project%chin%sm$project]
+ ii=match(md$person_key,sm$person_key)
+ stopifnot(!anyNA(ii),all(md$disease==sm$group_primary[ii]),all(md$stage==sm$stage[ii]))
+ z=z[,ii,drop=FALSE];total=total[,ii,drop=FALSE]
+ pid=sub(':.*','',rownames(total));good=!pid%chin%c('UNMAPPED','UNINTEGRATED')&!grepl('[|]',rownames(total))
+ total=total[good,,drop=FALSE];rownames(total)=pid[good]
+ stopifnot(!anyDuplicated(rownames(total)),all(is.finite(total)&total>=0),all(is.finite(z)&z>=0))
+ lab=src[,.(pair,pathway,species)]
+ ix=match(ptot$pair,lab$pair)
+ stopifnot(!anyNA(ix),all(ptot$pathway%chin%rownames(total)))
+ den=rowsum(z,group=lab$pathway,reorder=FALSE)
+ mass=colSums(total);stopifnot(all(mass>0))
+ mz=z[ix,,drop=FALSE]
+ dd=den[match(ptot$pathway,rownames(den)),,drop=FALSE]
+ stopifnot(all(mz<=dd+1e-9))
+ d=data.table(person_key=rep(md$person_key,each=nrow(ptot)),pair=rep(ptot$pair,nrow(md)),num=as.numeric(mz),den=as.numeric(dd),mass=rep(mass,each=nrow(ptot)))
+ d=merge(d,md[,.(person_key,project,stage,disease,country)],by='person_key')
+ ds[[st]]=merge(d,ptot,by="pair")
+ mm[[st]]=md[,.(study=st,project=project[1],stage=stage[1],country=country[1],roster=.N,IBD=sum(disease=='IBD'),control=sum(disease=='HC'),excluded=nrow(sm)-.N,all_stratified=nrow(z),eligible_total=nrow(total))]
+ for (tax in s11){
+  k=which(lab$species==tax)
+  k3=which(lab$species==tax & lab$pair%chin%common)
+  f=function(j)colSums(z[j,,drop=FALSE])>0
+  hit=f(k);h3=f(k3)
+  pos[[length(pos)+1L]]=data.table(species=tax,study=st,stage=md$stage[1],pathway_rows=length(k),positive_pathways=sum(rowSums(z[k,,drop=FALSE])>0),any_positive_people=sum(hit),n_case=sum(md$disease=='IBD'),n_control=sum(md$disease=='HC'),shared_pathways=length(k3),shared_positive_pathways=sum(rowSums(z[k3,,drop=FALSE])>0),shared_case_positive=if(length(k3))sum(h3&md$disease=='IBD')else NA_integer_,shared_control_positive=if(length(k3))sum(h3&md$disease=='HC')else NA_integer_)
+  if(length(k))pds[[length(pds)+1L]]=data.table(species=tax,study=st,pathway=lab$pathway[k],reported_label=src$original_label[k],case_positive=rowSums(z[k,md$disease=='IBD',drop=FALSE]>0),control_positive=rowSums(z[k,md$disease=='HC',drop=FALSE]>0))
+ }
+}
+dat=rbindlist(ds)
+stopifnot(nrow(dat)==282*nrow(ptot),!anyDuplicated(dat[,.(person_key,pair)]))
+md=rbindlist(mm);print(md)
+ct=rbindlist(pos)
+labels=rbindlist(pds)
+stat=ct[,.(China=pathway_rows[1],Spain=pathway_rows[2],USA=pathway_rows[3],shared=shared_pathways[1],n_studies_positive=sum(shared_case_positive+shared_control_positive>0,na.rm=TRUE),case_pos=if(shared_pathways[1])sum(shared_case_positive)else NA_integer_,control_pos=if(shared_pathways[1])sum(shared_control_positive)else NA_integer_),by=species]
+stat=merge(stat,species[F5==TRUE],by='species')
+st2=labels[,.(n=sum(case_positive+control_positive>0),reports=.N),by=.(species,pathway)]
+st3=st2[,.(two_plus=sum(reports>=2),nonzero_all_three=sum(n==3),nonzero_two_plus=sum(n>=2),detected_shared=sum(reports==3 & n>0)),by=species]
+stat=merge(stat,st3,by='species',all.x=TRUE)
+stat[is.na(two_plus),c("two_plus","nonzero_all_three","nonzero_two_plus","detected_shared"):=0L]
+print(stat[,.(species,shared,case_pos,control_pos,nonzero_all_three,nonzero_two_plus,detected_shared)])
+print(ct[species==FN])
+out(stat,'coverage11');out(ct,'cohort_coverage');out(md,'cohort_counts');out(labels,'source_labels');out(pm,'matching_pairs')
+# Audit why a stricter external dictionary was different; no Dutch records enter the refit.
+nf=readRDS(file.path(nld,'analysis_ready/inspection.rds'))$files
+checks=lapply(names(nf),function(k){
+ e=new.env();nn=load(nf[k],e);labs=rownames(e[[nn[1]]])
+ labs=labs[grepl('|',labs,fixed=TRUE)]
+ pairs=paste(sub(':.*','',sub('[|].*','',labs)),sub('^.*s__','s__',labs),sep='|')
+ data.table(pair=pm$pair,source=k,present=pm$pair%chin%pairs)
+})
+nl=rbindlist(checks)
+nc=merge(pm,dcast(nl,pair~source,value.var="present"),by="pair")
+out(nc,'external_dictionary_only')
+print(nc[species==FN,.(Vila=sum(Vila),LLD=sum(LLD),both=sum(LLD&Vila))])
+print(pm[,.(pairs=.N,pathways=uniqueN(pathway),n=uniqueN(species))])
+old=fread(file.path(nld,"source_data/expanded1774_candidate_function_long.tsv.gz"))[person_key%chin%roster$person_key]
+last=dat[pair%chin%prev$pair,.(x=sum(num)/mass[1],y=if(den[1]>0)sum(num)/den[1]else NA_real_),by=.(person_key,pathway)]
+test=merge(last,old,by=c('person_key','pathway'))
+err=c(rows=nrow(test),max_norm=max(abs(test$x-test$candidate_normalized_abundance)),max_share=max(abs(test$y-test$candidate_reported_stratified_share),na.rm=TRUE))
+print(err)
+stopifnot(nrow(test)==nrow(last),nrow(test)==nrow(old),all(is.na(test$y)==is.na(test$candidate_reported_stratified_share)),all(err[2:3]<1e-10))
+saveRDS(list(dat=dat,roster=roster,stat=stat,pm=pm,old=prev),file="tmp/checked.rds")
+writeLines(capture.output(sessionInfo()),'qa/sessionInfo.txt')

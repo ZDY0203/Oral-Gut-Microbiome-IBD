@@ -1,0 +1,114 @@
+options(stringsAsFactors=FALSE,scipen=999)
+.libPaths(unique(c('@PROJECT@/tools/R_library',.libPaths())))
+suppressPackageStartupMessages({library(data.table);library(jsonlite);library(digest);library(coin);library(Maaslin2)})
+root<-'@PROJECT@/analysis/cohort_expansion_UC_audit_v1_2026-10-15'
+base<-'@PROJECT@';setwd(root);setDTthreads(4)
+stopifnot(!file.exists('statistics/NETHERLANDS_SUPPORT_COMPLETE.json'))
+cur<-'@PROJECT@/external/cMD3_resources/waldronlab-curatedMetagenomicDataCuration-v3.0/waldronlab-curatedMetagenomicDataCuration-99c4537/inst/curated'
+exp<-file.path(base,'analysis/functional_expansion_sources_2026-10-15')
+int<-file.path(base,'analysis/integrated_IBD_case_control_v2_2026-10-15')
+loadmat<-function(p){e<-new.env();n<-load(p,e);stopifnot(length(n)==1L);as.matrix(e[[n]])}
+vp<-file.path(base,'reference_data/Figure6_processed_2026-09-15/VilaAV_2018.pathway_abundance.rda')
+lp<-file.path(exp,'source_data/2021-03-31.LifeLinesDeep_2016.pathway_abundance.rda')
+lt<-file.path(exp,'source_data/2021-03-31.LifeLinesDeep_2016.relative_abundance.rda')
+vt<-'@PROJECT@/external/cMD3_selected_profiles/VilaAV_2018.relative_abundance.tsv'
+v<-fread(file.path(cur,'VilaAV_2018/VilaAV_2018_metadata.tsv'))
+l<-fread(file.path(exp,'source_data/LifeLines1135_control_resource_candidate_manifest.tsv'))
+stopifnot(nrow(v)==355L,nrow(l)==1135L,!anyDuplicated(v$subject_id),!anyDuplicated(l$subject_id),
+ all(v$study_condition=='IBD'),all(v$disease=='IBD'),all(v$age_category=='adult'),all(l$numeric_adult),all(l$raw_control_label),
+ !any(v$subject_id%chin%l$subject_id),!any(v$sample_id%chin%l$sample_id),all(v$country=='NLD'),all(l$country=='NLD'))
+make_meta<-function(a,case){
+ data.table(person_key=paste0(a$study_name,'::',a$subject_id),sample_id=a$sample_id,subject_id=a$subject_id,
+  source_study=a$study_name,project='NLD_Vila_LifeLines_comparison',country='NLD',stage='Stage 3',
+  primary_group_v3=if(case)'IBD'else'HC',subtype_v3=if(case)ifelse(a$disease_subtype%chin%c('UC','CD'),a$disease_subtype,'IBD_unspecified')else'HC',
+  sex=a$gender,age=suppressWarnings(as.numeric(a$age)),adult_eligibility=if(case)'curated_explicit_adult_category_numeric_age_unavailable'else'numeric_age_at_least_18',
+  control_definition=if(case)'IBD_not_control'else'cMD_defined_population_nonIBD_not_verified_symptom_free_possible_IBS',
+  role='population_comparator_support_not_strict_HC_primary',age_adjustment_possible=FALSE,
+  residual_confounding='Recruitment_source_disease_confounded;case_numeric_age_unavailable;possible_IBS_controls;medication_unadjusted')
+}
+md<-rbind(make_meta(v,TRUE),make_meta(l,FALSE));stopifnot(nrow(md)==1490L,!anyDuplicated(md$person_key),all(md$age[!is.na(md$age)]>=18))
+fwrite(md,'source_data/NLD1490_population_support_manifest.tsv',sep='\t',na='NA')
+fwrite(md[,.(N=.N),by=.(source_study,subtype_v3,control_definition)],'statistics/NLD_population_clinical_counts.tsv',sep='\t')
+
+# Full source tables, not article-selected differential features.
+va<-as.data.table(read.delim(vt,fileEncoding='UTF-16LE',check.names=FALSE,stringsAsFactors=FALSE))
+spc<-grep('(^|[|.])s__',names(va),value=TRUE)
+stopifnot(length(spc)>100L,all(v$sample_id%chin%va$sample_id))
+vm<-t(as.matrix(va[match(v$sample_id,sample_id),..spc]));storage.mode(vm)<-'double'
+rownames(vm)<-sub('^.*s__','s__',spc);colnames(vm)<-v$sample_id
+lm<-loadmat(lt);take<-grepl('(^|[|.])s__',rownames(lm))&!grepl('[|]t__',rownames(lm))
+lm<-lm[take,l$sample_id,drop=FALSE];rownames(lm)<-sub('^.*s__','s__',rownames(lm))
+cat('Species source sum ranges Vila:',range(colSums(vm)),'LifeLines:',range(colSums(lm)),'\n');print(head(spc,4));print(dim(vm));print(dim(lm))
+stopifnot(!anyDuplicated(rownames(vm)),!anyDuplicated(rownames(lm)),all(is.finite(vm)&vm>=0),all(is.finite(lm)&lm>=0),max(colSums(vm))<=100.1,max(colSums(lm))<=100.1,min(colSums(vm))>0,min(colSums(lm))>0)
+common<-sort(intersect(rownames(vm),rownames(lm)))
+sm<-cbind(vm[common,,drop=FALSE],lm[common,,drop=FALSE])/100;colnames(sm)<-md$person_key
+fwrite(data.table(species=common,sm,check.names=FALSE),'source_data/NLD_species_common_source_proportions.tsv.gz',sep='\t',compress='gzip')
+meta<-data.frame(group=factor(md$primary_group_v3,levels=c('HC','IBD')),sex_model=factor(md$sex,levels=c('female','male')),row.names=md$person_key)
+ok<-complete.cases(meta);stopifnot(all(ok));keep<-rowMeans(sm>0)>.1&apply(sm,1,var)>0
+sid<-sprintf('F%04d',seq_len(nrow(sm)));lookup<-data.table(safe_id=sid,exact_name=common)
+xx<-as.data.frame(t(sm));names(xx)<-sid
+od<-'models/NLD_population_species_author_Maaslin2'
+Maaslin2::Maaslin2(input_data=xx,input_metadata=meta,output=od,min_abundance=0,min_prevalence=.1,min_variance=0,
+ normalization='NONE',transform='AST',analysis_method='LM',fixed_effects=c('group','sex_model'),standardize=FALSE,
+ cores=4,plot_heatmap=FALSE,plot_scatter=FALSE,save_models=FALSE,reference='group,HC',correction='BH')
+rr<-fread(file.path(od,'all_results.tsv'))[metadata=='group'&value=='IBD']
+rr<-merge(rr,lookup,by.x='feature',by.y='safe_id');rr[,qvalue:=p.adjust(pval,'BH')]
+design<-model.matrix(~group+sex_model,meta);y<-asin(sqrt(t(sm[match(rr$exact_name,rownames(sm)),,drop=FALSE])))
+bread<-solve(crossprod(design));b<-bread%*%crossprod(design,y);err<-y-design%*%b;h<-rowSums((design%*%bread)*design);j<-match('groupIBD',colnames(design))
+se3<-sqrt(colSums((err/(1-h))^2*as.numeric(design%*%bread[,j])^2));df<-nrow(design)-ncol(design)
+stopifnot(max(abs(rr$coef-as.numeric(b[j,])))<1e-8,nrow(rr)==sum(keep))
+oral<-fread(file.path(base,'analysis/oral_IBD_score_2026-10-15/source_data/frozen_oral_reference_305.tsv'))$species
+rr[,`:=`(HC3_stderr=se3,HC3_pvalue=2*pt(-abs(coef/se3),df),oral_reference_exact=exact_name%chin%oral,N=1490L,HC=1135L,IBD=355L,
+ mean_HC_pct=rowMeans(sm[match(exact_name,rownames(sm)),md$primary_group_v3=='HC',drop=FALSE])*100,
+ mean_case_pct=rowMeans(sm[match(exact_name,rownames(sm)),md$primary_group_v3=='IBD',drop=FALSE])*100)]
+rr[,HC3_qvalue:=p.adjust(HC3_pvalue,'BH')]
+fwrite(rr,'statistics/NLD_population_species_full.tsv',sep='\t')
+
+path<-lapply(list(Vila=loadmat(vp),LifeLines=loadmat(lp)),function(m){
+ k<-!grepl('|',rownames(m),fixed=TRUE)&!sub(':.*$','',rownames(m))%chin%c('UNMAPPED','UNINTEGRATED')
+ z<-m[k,,drop=FALSE];rownames(z)<-sub(':.*$','',rownames(z));stopifnot(!anyDuplicated(rownames(z)),all(is.finite(z)&z>=0));z
+})
+path$Vila<-path$Vila[,v$sample_id,drop=FALSE];path$LifeLines<-path$LifeLines[,l$sample_id,drop=FALSE]
+denom<-c(colSums(path$Vila),colSums(path$LifeLines));stopifnot(all(denom>0))
+pc<-sort(intersect(rownames(path$Vila),rownames(path$LifeLines)))
+pn<-sweep(cbind(path$Vila[pc,,drop=FALSE],path$LifeLines[pc,,drop=FALSE]),2,denom,'/');colnames(pn)<-md$person_key
+fwrite(data.table(person_key=md$person_key,denominator=denom),'source_data/NLD_pathway_original_denominators.tsv',sep='\t')
+prev<-readRDS(file.path(int,'analysis_ready/pathway_common_input.rds'))
+newcommon<-sort(intersect(rownames(prev$matrix),pc));allm<-cbind(prev$matrix[newcommon,,drop=FALSE],pn[newcommon,,drop=FALSE])
+fields<-c('person_key','project','country','stage','primary_group_v3','subtype_v3')
+almd<-rbindlist(list(prev$metadata[,..fields],md[,..fields]));stopifnot(identical(almd$person_key,colnames(allm)),!anyDuplicated(almd$person_key))
+almd[,`:=`(control_definition=ifelse(project=='NLD_Vila_LifeLines_comparison','population_defined_nonIBD_not_strict_HC','existing_source_defined_control'),
+ analysis_role='expanded_mixed_control_definition_support_not_replacement_primary')]
+long<-melt(data.table(person_key=almd$person_key,t(allm),check.names=FALSE),id.vars='person_key',variable.name='pathway',value.name='abund',variable.factor=FALSE)
+long<-merge(long,almd,by='person_key');long[,`:=`(sample=person_key,disease=primary_group_v3,disease_subtype=subtype_v3)]
+fwrite(almd,'source_data/expanded1816_function_support_manifest.tsv',sep='\t')
+fwrite(long,'source_data/expanded_function_support_long.tsv.gz',sep='\t',compress='gzip')
+for(n in c('prepare_blocked_data','blocked_wilcox_p','analyze_pathways_blocked')){
+ p<-file.path(int,'references',paste0('executed_',n,'.R'));source(p);file.copy(p,file.path('references',basename(p)),overwrite=FALSE)
+}
+B<-10000L;rs<-list();members<-list()
+for(cmp in c('IBD','CD','UC')){
+ set.seed(20261023+match(cmp,c('IBD','CD','UC')))
+ g<-if(cmp=='IBD')'disease'else'disease_subtype'
+ ans<-analyze_pathways_blocked(long,g,'HC',cmp,'project')
+ ans[,`:=`(pvalue_author=pval,pval=(round(pval*B)+1)/(B+1),comparison=paste0(cmp,' vs controls'),role='mixed_control_definition_support')]
+ ans[,fdr:=p.adjust(pval,'BH')]
+ p<-unique(prepare_blocked_data(long,g,c('HC',cmp),'project')[,.(person_key,project,group2)])
+ ans[,`:=`(n_people=nrow(p),n_HC=sum(p$group2=='HC'),n_case=sum(p$group2==cmp),n_projects=uniqueN(p$project))]
+ rs[[cmp]]<-ans;members[[cmp]]<-p[,.(comparison=cmp,person_key,project,group=as.character(group2))]
+}
+results<-rbindlist(rs);fwrite(results,'statistics/expanded_mixed_control_pathway_full.tsv',sep='\t')
+fwrite(rbindlist(members),'source_data/expanded_function_support_comparison_people.tsv',sep='\t')
+ss<-results[,.(N=n_people[1],HC=n_HC[1],case_n=n_case[1],comparison_blocks=n_projects[1],tested=.N,FDR_lt005=sum(fdr<.05),min_FDR=min(fdr)),by=comparison]
+fwrite(ss,'statistics/expanded_mixed_control_pathway_summary.tsv',sep='\t')
+saveRDS(list(results=rs,long=long,metadata=almd,matrix=allm),'analysis_ready/expanded_function_support_fits.rds')
+fwrite(data.table(path=c(vp,lp,lt,vt),sha256=vapply(c(vp,lp,lt,vt),function(f)digest(file=f,algo='sha256'),character(1))),'source_data/NLD_existing_resource_input_SHA256.tsv',sep='\t')
+write_json(list(status='support_completed',additional_source_people=1490L,IBD=355L,population_controls=1135L,
+ formal_strict_primary_people_unchanged=1149L,new_country_support='NLD',new_comparison_blocks=1L,new_source_studies=2L,
+ case_numeric_age_available=FALSE,control_symptom_free_status_individually_verified=FALSE,
+ expanded_function_people=nrow(almd),expanded_function_comparison_blocks=uniqueN(almd$project),shared_pathways=length(newcommon),
+ source_commit='b52b6561c65a404673962b33b1012bd4f67bc7e2',coin_version=as.character(packageVersion('coin')),
+ original_primary_negative_UC_result_retained=TRUE,protocol_SHA256=digest(file='ANALYSIS_PROTOCOL_ZH.md',algo='sha256')),
+ 'statistics/NETHERLANDS_SUPPORT_COMPLETE.json',pretty=TRUE,auto_unbox=TRUE)
+capture.output(sessionInfo(),file='statistics/extension_sessionInfo.txt')
+print(ss);print(rr[,.(tested=.N,FDR_lt005=sum(qvalue<.05),HC3_FDR_lt005=sum(HC3_qvalue<.05),oral_tested=sum(oral_reference_exact),oral_FDR_lt005=sum(oral_reference_exact&qvalue<.05))])

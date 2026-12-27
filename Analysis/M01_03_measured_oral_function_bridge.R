@@ -1,0 +1,100 @@
+options(stringsAsFactors=FALSE,scipen=999)
+.libPaths(unique(c('@PROJECT@/tools/R_library',.libPaths())))
+suppressPackageStartupMessages({library(data.table);library(jsonlite);library(digest);library(coin)})
+root<-'@PROJECT@/analysis/cohort_expansion_UC_audit_v1_2026-10-15'
+base<-'@PROJECT@';setwd(root);setDTthreads(4)
+stopifnot(!file.exists('statistics/ORAL_BRIDGE_COMPLETE.json'))
+sourcebase<-file.path(base,'analysis/oral_gut_IBD_function_v1_2026-10-15/source_data')
+studies<-c('HeQ_2017','NielsenHB_2014','HMP_2019_ibdmdb')
+files<-file.path(sourcebase,paste0(studies,'_IBD_HC_measured_input.rds'));objs<-lapply(files,readRDS);names(objs)<-studies
+oralfile<-file.path(base,'analysis/oral_IBD_score_2026-10-15/source_data/frozen_oral_reference_305.tsv')
+oral<-fread(oralfile)$species
+idmap<-lapply(objs,function(o){
+ r<-rownames(o$pathway_species_stratified_reported)
+ d<-data.table(original_label=r,pathway=sub(':.*$','',sub('[|].*$','',r)),taxon_part=sub('^[^|]+[|]','',r))
+ d[,species:=ifelse(grepl('s__',taxon_part),sub('^.*s__','s__',taxon_part),'unclassified')]
+ d[,pair:=paste(pathway,species,sep='|')];d[,oral_reference:=species%chin%oral]
+ stopifnot(!anyDuplicated(d$pair));d
+})
+commonoral<-Reduce(intersect,lapply(idmap,function(x)x[oral_reference==TRUE,pair]))
+stopifnot(length(commonoral)>0L)
+fwrite(rbindlist(lapply(names(idmap),function(s)cbind(study=s,idmap[[s]]))), 'source_data/stratified_all_identity_map.tsv.gz',sep='\t',compress='gzip')
+pairmap<-idmap[[1]][match(commonoral,pair),.(pair,pathway,species)]
+fwrite(pairmap,'source_data/shared_exact_oral_pathway_species_pairs.tsv',sep='\t')
+longs<-list();pairlongs<-list();denqa<-list();manifests<-list()
+for(st in studies){
+ o<-objs[[st]];m<-as.data.table(o$metadata);map<-idmap[[st]]
+ z<-o$pathway_species_stratified_reported;total<-o$pathway_total_reported
+ pid<-sub(':.*$','',rownames(total));good<-!pid%chin%c('UNMAPPED','UNINTEGRATED')&!grepl('[|]',rownames(total))
+ total<-total[good,,drop=FALSE];rownames(total)<-pid[good]
+ stopifnot(!anyDuplicated(rownames(total)),identical(colnames(z),m$person_key),identical(colnames(total),m$person_key),all(is.finite(z)&z>=0))
+ fullmass<-colSums(total);stopifnot(all(fullmass>0))
+ cp<-z[match(commonoral,map$pair),,drop=FALSE];rownames(cp)<-commonoral
+ oralby<-rowsum(cp,group=pairmap$pathway,reorder=FALSE)
+ classifiedby<-rowsum(z,group=map$pathway,reorder=FALSE)
+ available<-intersect(rownames(oralby),intersect(rownames(total),rownames(classifiedby)))
+ for(pw in available){
+  num<-oralby[pw,];den<-classifiedby[pw,]
+  stopifnot(all(num<=den+1e-8))
+  d<-data.table(person_key=m$person_key,project=m$project,stage=m$stage,country=m$country,disease=m$group_primary,pathway=pw,
+   oral_normalized_abundance=num/fullmass,reported_stratified_share=ifelse(den>0,num/den,NA_real_),oral_raw=num,all_stratified_raw=den,full_overall_mass=fullmass)
+  longs[[length(longs)+1L]]<-d
+ }
+ pairdata<-melt(data.table(person_key=m$person_key,t(sweep(cp,2,fullmass,'/')),check.names=FALSE),id.vars='person_key',variable.name='pathway',value.name='abund',variable.factor=FALSE)
+ pairdata<-merge(pairdata,m[,.(person_key,project,stage,country,disease=group_primary)],by='person_key')
+ pairlongs[[st]]<-pairdata
+ denqa[[st]]<-data.table(study=st,people=nrow(m),shared_oral_pairs=length(commonoral),shared_oral_species=uniqueN(pairmap$species),
+  ratio_all_stratified_to_total_median=median(as.numeric(classifiedby[intersect(rownames(total),rownames(classifiedby)),,drop=FALSE]/total[intersect(rownames(total),rownames(classifiedby)),,drop=FALSE]),na.rm=TRUE),
+  share_undefined_zero_denominator=sum(classifiedby[available,,drop=FALSE]==0))
+ manifests[[st]]<-m[,.(person_key,project,stage,country,diagnosis,age,sex,disease=group_primary)]
+}
+long<-rbindlist(longs);pp<-rbindlist(pairlongs);md<-rbindlist(manifests)
+stopifnot(nrow(md)==284L,!anyDuplicated(md$person_key),sum(md$disease=='HC')==100L)
+fwrite(md,'source_data/oral_bridge284_manifest.tsv',sep='\t',na='NA')
+fwrite(long,'source_data/oral_bridge_pathway_measured_long.tsv.gz',sep='\t',compress='gzip',na='NA')
+fwrite(pp,'source_data/oral_bridge_pair_measured_long.tsv.gz',sep='\t',compress='gzip')
+fwrite(rbindlist(denqa),'statistics/stratified_denominator_QA.tsv',sep='\t')
+int<-file.path(base,'analysis/integrated_IBD_case_control_v2_2026-10-15')
+for(n in c('prepare_blocked_data','blocked_wilcox_p','analyze_pathways_blocked'))source(file.path(int,'references',paste0('executed_',n,'.R')))
+results<-list();filters<-list()
+for(metric in c('oral_normalized_abundance','reported_stratified_share','single_species_normalized_abundance')){
+ if(metric=='single_species_normalized_abundance')d<-copy(pp)else d<-long[,.(person_key,project,stage,country,disease,pathway,abund=get(metric))]
+ # A zero-denominator share is undefined, never imputed as a zero observation.
+ d<-d[is.finite(abund)];d[,sample:=person_key]
+ f<-d[,.(prevalence=mean(abund>0),variance=var(abund),people=uniqueN(person_key)),by=pathway]
+ f[,retained:=prevalence>=.05&is.finite(variance)&variance>0]
+ filters[[metric]]<-cbind(metric=metric,f)
+ d<-d[pathway%chin%f[retained==TRUE,pathway]]
+ validblocks<-d[,.(ngroup=uniqueN(disease)),by=.(pathway,project)][ngroup==2L]
+ d<-merge(d,validblocks[,.(pathway,project)],by=c('pathway','project'))
+ nblocks<-d[,.(blocks=uniqueN(project)),by=pathway];d<-d[pathway%chin%nblocks[blocks>=2L,pathway]]
+ cat('Testing bridge',metric,'rows',nrow(d),'features',uniqueN(d$pathway),'\n');flush.console()
+ set.seed(20261030+match(metric,c('oral_normalized_abundance','reported_stratified_share','single_species_normalized_abundance')))
+ r<-analyze_pathways_blocked(d,'disease','HC','IBD','project')
+ if(!nrow(r))next
+ r[,`:=`(pvalue_author=pval,pval=(round(pval*10000)+1)/10001,metric=metric)]
+ r[,fdr:=p.adjust(pval,'BH')]
+ ns<-d[,.(n_people=uniqueN(person_key),n_HC=sum(disease=='HC'),n_case=sum(disease=='IBD'),n_projects=uniqueN(project)),by=pathway]
+ r<-merge(r,ns,by='pathway');results[[metric]]<-r
+}
+r<-rbindlist(results);fwrite(r,'statistics/oral_measured_bridge_full.tsv',sep='\t')
+fwrite(rbindlist(filters),'source_data/oral_bridge_label_blind_filter.tsv',sep='\t')
+fwrite(r[,.(tested=.N,FDR_lt005=sum(fdr<.05),minimum_FDR=min(fdr),min_people=min(n_people),max_people=max(n_people)),by=metric],'statistics/oral_measured_bridge_summary.tsv',sep='\t')
+overall<-fread(file.path(int,'statistics/pathway_blocked_IBD_full.tsv'))[,.(pathway,overall_IBD_q=fdr,overall_IBD_diff=diff)]
+bridge<-merge(r[metric!='single_species_normalized_abundance'],overall,by='pathway',all.x=TRUE)
+fwrite(bridge,'statistics/oral_bridge_vs_overall_pathway.tsv',sep='\t')
+pairres<-r[metric=='single_species_normalized_abundance'];setnames(pairres,'pathway','pair')
+pairres<-merge(pairres,pairmap,by='pair',all.x=TRUE)
+candidate<-fread(file.path(int,'source_data/Integrated_oral_reference_species_display_and_effects.tsv'))
+pairres<-merge(pairres,candidate[,.(species=exact_name,composition_CLR_q=qvalue,composition_AST_q=NA_real_)],by='species',all.x=TRUE)
+fwrite(pairres,'statistics/oral_species_function_candidate_links.tsv',sep='\t',na='NA')
+saveRDS(list(pathway_results=r[metric!='single_species_normalized_abundance'],pair_results=pairres,long=long,pp=pp,metadata=md,pairmap=pairmap),
+ 'analysis_ready/oral_measured_bridge_fits.rds')
+fwrite(data.table(path=c(files,oralfile),sha256=vapply(c(files,oralfile),function(f)digest(file=f,algo='sha256'),character(1))),'source_data/oral_bridge_input_SHA256.tsv',sep='\t')
+write_json(list(status='completed_exploratory_measured_bridge',people=284L,HC=100L,IBD=184L,cohorts=3L,
+ strict_shared_oral_pairs=length(commonoral),strict_shared_oral_species=uniqueN(pairmap$species),
+ numeric_age_not_adjusted_in_main=TRUE,stage_not_separable_from_country_and_cohort=TRUE,
+ reference_fixed_305=TRUE,no_true_metabolic_flux_or_colonization_claim=TRUE,old_negative_results_not_overwritten=TRUE,
+ protocol_SHA256=digest(file='ANALYSIS_PROTOCOL_ZH.md',algo='sha256')),'statistics/ORAL_BRIDGE_COMPLETE.json',auto_unbox=TRUE,pretty=TRUE)
+capture.output(sessionInfo(),file='statistics/bridge_sessionInfo.txt')
+print(fread('statistics/oral_measured_bridge_summary.tsv'));print(rbindlist(denqa))

@@ -1,0 +1,76 @@
+draws <- 1000L
+boot_weights <- function(md) {
+  w <- matrix(0,nrow(md),draws)
+  for (ind in split(seq_len(nrow(md)),md$project)) {
+    if (md$project[ind[1]]!="PRJEB18780") {
+      for (ix in split(ind,md$disease[ind])) w[ix,] <- rmultinom(draws,length(ix),rep(1,length(ix)))
+    } else {
+      fam <- factor(md$cluster_id[ind])
+      counts <- rmultinom(draws,nlevels(fam),rep(1,nlevels(fam)))
+      w[ind,] <- counts[as.integer(fam),,drop=FALSE]
+    }
+  }
+  w
+}
+valid_input <- function(y) {
+  y <- y[is.finite(abund)]
+  k <- y[,.(classes=uniqueN(disease)),by=.(pathway,project)][classes==2L,.(pathway,project)]
+  y[k,on=.(pathway,project),nomatch=0L]
+}
+calc <- function(d,sc,met,st) {
+  y <- valid_input(if(st=="Overall") d else d[stage==st])
+  if (met!="Total abundance") {
+    gate <- y[,.(prevalence=mean(abund>0),variance=var(abund)),by=pathway]
+    y <- y[pathway %chin% gate[prevalence>=.05&is.finite(variance)&variance>0,pathway]]
+  }
+  counts <- y[, .(N=.N,HC=sum(disease=="HC"),case_n=sum(disease=="IBD"),k=uniqueN(project),
+                 mean_case=mean(abund[disease=="IBD"]),mean_control=mean(abund[disease=="HC"])),by=pathway]
+  y <- y[pathway %chin% counts[HC>=2L&case_n>=2L,pathway]]
+  counts <- counts[pathway %chin% unique(y$pathway)]
+  if (!nrow(y)) return(NULL)
+  stopifnot(!anyDuplicated(y[,.(person_key,pathway)]))
+  md <- unique(y[,.(person_key,project,disease)])
+  md <- merge(md,fit_manifest[,.(person_key,cluster_id,country)],by="person_key",all.x=TRUE)
+  stopifnot(!anyNA(md$cluster_id),!anyDuplicated(md$person_key))
+  z <- matrix(NA_real_,nrow(counts),nrow(md),dimnames=list(counts$pathway,md$person_key))
+  z[cbind(match(y$pathway,rownames(z)),match(y$person_key,colnames(z)))] <- y$abund
+  w <- boot_weights(md)
+  valid <- !is.na(z)
+  z[!valid] <- 0
+  mean_b <- function(g) {
+    ii <- which(md$disease==g)
+    num <- z[,ii,drop=FALSE]%*%w[ii,,drop=FALSE]
+    den <- (1*valid[,ii,drop=FALSE])%*%w[ii,,drop=FALSE]
+    den[den==0] <- NA_real_
+    num/den
+  }
+  delta <- mean_b("IBD")-mean_b("HC")
+  ci <- t(apply(delta,1,quantile,c(.025,.975),na.rm=TRUE))
+  counts[,estimate:=(mean_case-mean_control)*100]
+  counts[,ci_low:=ci[,1]*100]
+  counts[,ci_high:=ci[,2]*100]
+  counts[,bootstrap_valid:=rowSums(is.finite(delta))]
+  counts[,pvalue:=NA_real_]
+  # The author's function purposefully does not test contrasts from one block;
+  # family-structured pediatric comparisons are displayed with bootstrap CIs only.
+  if (sc!="Extended plus pediatric" || !any(y$project=="PRJEB18780")) {
+    dy <- copy(y[pathway %chin% counts[k>=2L,pathway]])
+    if (nrow(dy)) {
+      stats <- analyze_pathways_blocked(dy,"disease","HC","IBD","project")
+      if (nrow(stats)) {
+        tmp <- merge(stats[,.(pathway,diff)],counts[,.(pathway,estimate)],by="pathway")
+        stopifnot(all(abs(tmp$diff*100-tmp$estimate)<1e-10))
+        counts[stats,on="pathway",pvalue:=(round(i.pval*10000)+1)/10001]
+      }
+    }
+  }
+  counts[,qvalue:=p.adjust(pvalue,"BH")]
+  counts[,scope:=sc]
+  counts[,stage:=st]
+  counts[,metric:=met]
+  block_counts <- y[, .(countries=uniqueN(md$country[match(person_key,md$person_key)]),
+                        projects=paste(sort(unique(project)),collapse=";")),by=pathway]
+  counts[block_counts,on="pathway",c("countries","projects"):=list(i.countries,i.projects)]
+  counts[,estimate_role:=ifelse(k==1L,"Single cohort","Pooled descriptive difference")]
+  counts
+}
